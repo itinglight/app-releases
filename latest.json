@@ -1,7 +1,7 @@
 {
   "product": "fingertype-c3",
-  "version": "0.6.15-c3",
-  "size": 597168,
-  "sha256": "63bc8a4b093805825216238a2ef76f1191ae0e2ea722aa1dd71fecce0919f381",
+  "version": "0.6.16-c3",
+  "size": 599728,
+  "sha256": "d6978e2a90bb1830adc22e247d91ec9156c565a5918d2733184dcbf9d56549b9",
   "file": "firmware.bin"
 }

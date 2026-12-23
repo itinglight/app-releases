@@ -1,0 +1,31 @@
+name: Publish Fingertype C3 release
+on:
+  push:
+    branches: [fingertype-c3-firmware]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fingertype-c3-public-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified firmware release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version latest.json)
+          digest=$(jq -r .sha256 latest.json)
+          echo "$digest  firmware.bin" | sha256sum --check
+          tag="fingertype-c3-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" firmware.bin --clobber
+          else
+            gh release create "$tag" firmware.bin --target "$GITHUB_SHA" --title "Fingertype C3 $version" --notes "Fingertype C3 USB firmware update." --latest=false
+          fi

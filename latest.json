@@ -1,9 +1,9 @@
 {
   "product": "fingertype-s3-fido",
   "channel": "s3-fido",
-  "version": "0.6.29-s3-fido-rc4",
-  "size": 656784,
-  "sha256": "853fd24eeaa96cfb32ba6f4d9775d0a581701157271ead390b7afc1ca8ebefdb",
+  "version": "0.6.30-s3-fido-rc5",
+  "size": 657200,
+  "sha256": "6ae1de033a635e642b650ebdddd81b958ec9e50e0de8bb0c8202f8bac5f95b8f",
   "file": "firmware.bin",
   "release_level": "candidate"
 }
